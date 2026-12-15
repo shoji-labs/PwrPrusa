@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <ViewDefinitions>
+
+    <View>
+      <Name>PwrPrusa.Status</Name>
+      <ViewSelectedBy><TypeName>PwrPrusa.Status</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>State</Label><Width>10</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Nozzle</Label><Width>13</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Bed</Label><Width>13</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Done</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Remaining</Label><Width>10</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Job</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>State</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($null -ne $_.NozzleTemp) { '{0:N0}/{1:N0}C' -f $_.NozzleTemp, $_.NozzleTarget }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($null -ne $_.BedTemp) { '{0:N0}/{1:N0}C' -f $_.BedTemp, $_.BedTarget }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($null -ne $_.Progress) { '{0:N0}%' -f $_.Progress }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($_.TimeRemaining) { '{0:hh\:mm\:ss}' -f $_.TimeRemaining }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><PropertyName>JobId</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrPrusa.Job</Name>
+      <ViewSelectedBy><TypeName>PwrPrusa.Job</TypeName></ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>Id</Label><Width>5</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>State</Label><Width>10</Width></TableColumnHeader>
+          <TableColumnHeader><Label>Done</Label><Width>6</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Remaining</Label><Width>10</Width><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>File</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>Id</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>State</PropertyName></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($null -ne $_.Progress) { '{0:N0}%' -f $_.Progress }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><ScriptBlock>if ($_.TimeRemaining) { '{0:hh\:mm\:ss}' -f $_.TimeRemaining }</ScriptBlock></TableColumnItem>
+              <TableColumnItem><PropertyName>File</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+
+    <View>
+      <Name>PwrPrusa.Info</Name>
+      <ViewSelectedBy><TypeName>PwrPrusa.Info</TypeName></ViewSelectedBy>
+      <ListControl>
+        <ListEntries>
+          <ListEntry>
+            <ListItems>
+              <ListItem><PropertyName>Name</PropertyName></ListItem>
+              <ListItem><PropertyName>Model</PropertyName></ListItem>
+              <ListItem><PropertyName>Firmware</PropertyName></ListItem>
+              <ListItem><PropertyName>Serial</PropertyName></ListItem>
+            </ListItems>
+          </ListEntry>
+        </ListEntries>
+      </ListControl>
+    </View>
+
+  </ViewDefinitions>
+</Configuration>
