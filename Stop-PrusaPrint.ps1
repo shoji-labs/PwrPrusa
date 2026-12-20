@@ -18,8 +18,11 @@ function Stop-PrusaPrint {
 
     .EXAMPLE
     Stop-PrusaPrint -WhatIf
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/stop-prusaprint
     #>
-    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
+    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/stop-prusaprint')]
     param([int]$JobId)
 
     if (-not $JobId) {

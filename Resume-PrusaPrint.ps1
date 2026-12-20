@@ -16,8 +16,11 @@ function Resume-PrusaPrint {
 
     .EXAMPLE
     Resume-PrusaPrint
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/resume-prusaprint
     #>
-    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
+    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/resume-prusaprint')]
     param([int]$JobId)
 
     if (-not $JobId) {

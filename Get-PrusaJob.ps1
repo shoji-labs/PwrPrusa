@@ -22,8 +22,11 @@ function Get-PrusaJob {
 
     .EXAMPLE
     (Get-PrusaJob).File
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/get-prusajob
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/get-prusajob')]
     param([switch]$Raw)
 
     Write-Verbose "Requesting /api/v1/job."

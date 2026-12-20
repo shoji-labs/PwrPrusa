@@ -39,8 +39,11 @@ function Connect-PrusaLink {
 
     .EXAMPLE
     Connect-PrusaLink -BaseUrl http://printer.example.com -Credential (Get-Credential maker)
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/connect-prusalink
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/connect-prusalink')]
     param(
         [Parameter(Mandatory)]
         [ValidateNotNullOrEmpty()]

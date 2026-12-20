@@ -26,8 +26,11 @@ function Get-PrusaStatus {
 
     .EXAMPLE
     Get-PrusaStatus -Raw | ConvertTo-Json -Depth 10
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/get-prusastatus
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/get-prusastatus')]
     param([switch]$Raw)
 
     Write-Verbose "Requesting /api/v1/status."

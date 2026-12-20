@@ -50,8 +50,11 @@ function Invoke-PrusaApi {
 
     .EXAMPLE
     Invoke-PrusaApi -Path 'api/v1/job/42/pause' -Method PUT
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/invoke-prusaapi
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/invoke-prusaapi')]
     param(
         [Parameter(Mandatory)]
         [ValidateNotNullOrEmpty()]
