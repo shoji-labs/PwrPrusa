@@ -14,8 +14,11 @@ function Get-PrusaInfo {
 
     .EXAMPLE
     Get-PrusaInfo
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/get-prusainfo
     #>
-    [CmdletBinding()]
+    [CmdletBinding(HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/get-prusainfo')]
     param([switch]$Raw)
 
     Write-Verbose "Requesting /api/v1/info."

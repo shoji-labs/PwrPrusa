@@ -34,8 +34,11 @@ function Send-PrusaFile {
 
     .EXAMPLE
     Send-PrusaFile .\part.bgcode -Storage local -RemoteName test.bgcode -Overwrite
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/send-prusafile
     #>
-    [CmdletBinding(SupportsShouldProcess)]
+    [CmdletBinding(SupportsShouldProcess, HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/send-prusafile')]
     param(
         [Parameter(Mandatory, ValueFromPipeline, ValueFromPipelineByPropertyName)]
         [Alias('FullName')]

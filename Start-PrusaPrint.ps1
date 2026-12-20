@@ -26,8 +26,11 @@ function Start-PrusaPrint {
 
     .EXAMPLE
     Start-PrusaPrint part.bgcode -WhatIf
+
+    .LINK
+    https://shoji-labs.github.io/docs/pwrprusa/start-prusaprint
     #>
-    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
+    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High', HelpUri = 'https://shoji-labs.github.io/docs/pwrprusa/start-prusaprint')]
     param(
         [Parameter(Mandatory)]
         [ValidateNotNullOrEmpty()]
